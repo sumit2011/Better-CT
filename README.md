@@ -53,13 +53,11 @@ The floating toolbar contains:
 
 ### Step 1: Start a New Test
 
-Click the extension icon and select:
+Click the extension icon and select **Clear Steps** before starting. Use
+**Turn off** to hide the floating toolbar and disable the capture shortcut;
+select **Turn on** to restore them.
 
-```
-Clear Steps
-```
-
-This removes screenshots from previous executions.
+**Clear Steps** removes screenshots from previous executions.
 
 ---
 

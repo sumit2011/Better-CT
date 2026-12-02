@@ -2,18 +2,29 @@
 <html>
 <head>
     <style>
-      body{
-        width:220px;
-        font-family:Arial;
-        padding:10px;
+      body {
+        width: 220px;
+        padding: 10px;
+        font-family: Arial, sans-serif;
+      }
+
+      button {
+        padding: 6px 10px;
+      }
+
+      #status {
+        margin: 0 0 10px;
       }
     </style>
 </head>
 <body>
 
 <h3>Better CT</h3>
+<p id="status" role="status"></p>
 
-<button id="reset">
+<button id="toggle" type="button"></button>
+
+<button id="reset" type="button">
     Clear Steps
 </button>
 

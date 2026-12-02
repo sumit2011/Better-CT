@@ -1,9 +1,5 @@
-(function () {
-
-    if (document.getElementById("oracle-toolbar")) {
-        return;
-    }
-
+function createToolbar() {
+    if (document.getElementById("oracle-toolbar")) return;
     const toolbar = document.createElement("div");
 
     toolbar.id = "oracle-toolbar";
@@ -48,7 +44,31 @@
         .querySelector(".delay-capture-btn")
         .addEventListener("click",captureWithDelay);
 
-})();
+}
+
+function removeToolbar() {
+    document.getElementById("oracle-toolbar")?.remove();
+}
+
+let enabledState;
+
+chrome.storage.local.get({ enabled: true }, ({ enabled }) => {
+    if (enabledState === undefined) {
+        enabledState = enabled;
+        if (enabledState) createToolbar();
+    }
+});
+
+chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local" || !changes.enabled) return;
+
+    enabledState = changes.enabled.newValue !== false;
+    if (enabledState) {
+        createToolbar();
+    } else {
+        removeToolbar();
+    }
+});
 
 function captureStep() {
     const toolbar = document.getElementById("oracle-toolbar");

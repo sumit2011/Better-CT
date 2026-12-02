@@ -2,45 +2,48 @@ chrome.runtime.onMessage.addListener((request) => {
 
     if (request.action === "capture") {
 
-        chrome.tabs.captureVisibleTab(
-            null,
-            {
-                format: "jpeg",
-                quality: 35
-            },
-            (image) => {
+        chrome.storage.local.get({ enabled: true }, ({ enabled }) => {
+            if (!enabled) return;
 
-                chrome.storage.local.get(
-                    ["steps"],
-                    (result) => {
+            chrome.tabs.captureVisibleTab(
+                null,
+                {
+                    format: "jpeg",
+                    quality: 35
+                },
+                (image) => {
 
-                        const steps =
-                            result.steps || [];
+                    chrome.storage.local.get(
+                        ["steps"],
+                        (result) => {
 
-                        steps.push({
-                            id: steps.length + 1,
-                            title: request.title,
-                            pageTitle: request.pageTitle,
-                            url: request.url,
-                            image,
-                            timestamp:
-                                new Date()
-                                    .toLocaleString()
-                        });
+                            const steps =
+                                result.steps || [];
 
-                        chrome.storage.local.set({
-                            steps
-                        });
+                            steps.push({
+                                id: steps.length + 1,
+                                title: request.title,
+                                pageTitle: request.pageTitle,
+                                url: request.url,
+                                image,
+                                timestamp:
+                                    new Date()
+                                        .toLocaleString()
+                            });
 
-                        console.log(
-                            "Step Captured:",
-                            steps.length
-                        );
-                    }
-                );
+                            chrome.storage.local.set({
+                                steps
+                            });
 
-            }
-        );
+                            console.log(
+                                "Step Captured:",
+                                steps.length
+                            );
+                        }
+                    );
+                }
+            );
+        });
     }
 
 
@@ -62,6 +65,9 @@ chrome.commands.onCommand.addListener(
     async (command) => {
 
         if (command === "capture-screen") {
+            const { enabled } =
+                await chrome.storage.local.get({ enabled: true });
+            if (!enabled) return;
 
             const tabs =
                 await chrome.tabs.query({
