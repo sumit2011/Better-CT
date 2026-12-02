@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
         pdf.setFont("helvetica", "bold");
         pdf.setFontSize(18);
         pdf.setTextColor(255, 255, 255);
-        pdf.text("TEST EXECUTION REPORT", margin, 16);
+        pdf.text("BETTER-CT EXECUTION REPORT", margin, 16);
 
         pdf.setFont("helvetica", "normal");
         pdf.setFontSize(10);
