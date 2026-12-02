@@ -1,34 +1,196 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Better-CT</title>
     <style>
-      body {
-        width: 220px;
-        padding: 10px;
-        font-family: Arial, sans-serif;
-      }
+        * {
+            box-sizing: border-box;
+        }
 
-      button {
-        padding: 6px 10px;
-      }
+        body {
+            width: 300px;
+            margin: 0;
+            padding: 18px;
+            color: #172033;
+            background: #f3f6fb;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
 
-      #status {
-        margin: 0 0 10px;
-      }
+        header {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 18px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            color: #fff;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            font-size: 21px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 17px;
+            line-height: 1.25;
+        }
+
+        .subtitle {
+            margin: 3px 0 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .count-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border: 1px solid #e3eaf4;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .count-label {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        #step-count {
+            display: block;
+            margin-top: 3px;
+            color: #172033;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .count-icon {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 12px;
+            background: #eff6ff;
+            font-size: 20px;
+        }
+
+        .state-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 16px 2px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        #state-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        #state-dot.off {
+            background: #94a3b8;
+        }
+
+        .actions {
+            display: grid;
+            gap: 9px;
+        }
+
+        button {
+            min-height: 40px;
+            padding: 0 12px;
+            border: 0;
+            border-radius: 10px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 120ms ease, transform 120ms ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        #toggle {
+            color: #fff;
+            background: #2563eb;
+        }
+
+        #toggle:hover {
+            background: #1d4ed8;
+        }
+
+        #reset {
+            color: #334155;
+            border: 1px solid #dbe3ee;
+            background: #fff;
+        }
+
+        #reset:hover {
+            background: #f8fafc;
+        }
+
+        #feedback {
+            min-height: 16px;
+            margin: 10px 0 0;
+            color: #64748b;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        #feedback.error {
+            color: #b91c1c;
+        }
     </style>
 </head>
 <body>
+    <header>
+        <div class="brand-mark" aria-hidden="true">✓</div>
+        <div>
+            <h1>Better-CT</h1>
+            <p class="subtitle">Screenshot evidence capture</p>
+        </div>
+    </header>
 
-<h3>Better CT</h3>
-<p id="status" role="status"></p>
+    <main>
+        <section class="count-card" aria-label="Captured steps">
+            <div>
+                <span class="count-label">CAPTURED STEPS</span>
+                <output id="step-count" aria-live="polite">0</output>
+            </div>
+            <div class="count-icon" aria-hidden="true">📋</div>
+        </section>
 
-<button id="toggle" type="button"></button>
+        <p class="state-row">
+            <span id="state-dot" aria-hidden="true"></span>
+            <span id="status" role="status">Checking extension status…</span>
+        </p>
 
-<button id="reset" type="button">
-    Clear Steps
-</button>
+        <div class="actions">
+            <button id="toggle" type="button">Turn off</button>
+            <button id="reset" type="button">Clear captured steps</button>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+    </main>
 
-<script src="popup.js"></script>
-
+    <script src="popup.js"></script>
 </body>
 </html>
