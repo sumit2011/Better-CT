@@ -262,8 +262,12 @@ document.addEventListener("DOMContentLoaded", () => {
         steps.forEach((step, index) => {
             const stepNumLabel = `Step ${safeText(step.id, String(index + 1)).replace(/^step\s*/i, "")}`;
             const stepDescText = safeText(step.description || step.title, "Untitled Step");
+            const rawPageTitle = step.pageTitle ?? step.title ?? info.pageTitle;
+            const trimmedTitle = typeof rawPageTitle === "string"
+                ? rawPageTitle.trim().slice(0, 70)
+                : rawPageTitle;
             const pageTitleText = safeText(
-                step.pageTitle || step.title || info.pageTitle,
+                trimmedTitle,
                 "N/A"
             );
 
@@ -381,7 +385,7 @@ document.addEventListener("DOMContentLoaded", () => {
             pdf.text(
                 stepStatusText,
                 badgeX + badgeW / 2,
-                badgeY + badgeH / 2 + 2.5,
+                badgeY + badgeH / 2 + 1.5,
                 { align: "center" }
             );
 
@@ -452,7 +456,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const safeCaseId = safeText(info.testCaseName, "Report").replace(/[^\w\-]+/g, "_");
-        const fileName = `${safeCaseId}-Execution-Report.pdf`;
+        const fileName = `${safeCaseId}-Better-CT.pdf`;
 
         pdf.save(fileName);
 

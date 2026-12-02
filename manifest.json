@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Oracle Fusion Test Capture",
+  "name": "Better-CT",
   "version": "2.0",
   "description": "Oracle Fusion Screenshot Evidence Generator",
 
@@ -28,7 +28,7 @@
   },
 
   "action": {
-    "default_title": "Oracle Capture"
+    "default_title": "Better-CT"
   },
 
   "content_scripts": [

@@ -4,57 +4,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Execution Details</title>
+    <title>Better-CT — Test Execution Details</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html, body {
+            height: 100dvh;
+            overflow: hidden;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background: linear-gradient(135deg, #f5f7fa, #e4ecfb);
-            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 30px;
+            padding: 14px;
         }
 
         .container {
             width: 100%;
             max-width: 750px;
+            max-height: 100%;
             background: #fff;
-            border-radius: 20px;
-            padding: 35px;
+            border-radius: 18px;
+            padding: 18px 26px 22px;
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e6edf7;
+        }
+
+        .tool-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1565c0;
+            letter-spacing: 0.3px;
+            background: #eef5ff;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid #cfe2ff;
+        }
+
+        .tool-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #1976d2;
+        }
+
+        .tool-sub {
+            font-size: 11.5px;
+            font-weight: 500;
+            color: #6b7280;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 12px;
         }
 
         .header h1 {
             color: #1976d2;
-            font-size: 28px;
+            font-size: 22px;
             font-weight: 700;
+            line-height: 1.2;
         }
 
         .header p {
             color: #666;
-            margin-top: 8px;
-            font-size: 14px;
+            margin-top: 3px;
+            font-size: 12.5px;
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 11px 16px;
         }
 
         .form-group {
@@ -67,21 +112,21 @@
         }
 
         label {
-            font-size: 14px;
+            font-size: 12px;
             font-weight: 600;
             color: #333;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
         input,
         select {
-            height: 48px;
+            height: 36px;
             border: 1px solid #dce3ef;
-            border-radius: 10px;
-            padding: 0 15px;
-            font-size: 14px;
+            border-radius: 9px;
+            padding: 0 12px;
+            font-size: 13px;
             background: #fafbfc;
-            transition: all .3s ease;
+            transition: all .2s ease;
         }
 
         input:focus,
@@ -89,40 +134,41 @@
             outline: none;
             border-color: #1976d2;
             background: #fff;
-            box-shadow: 0 0 0 4px rgba(25, 118, 210, .12);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, .12);
         }
 
         .info-box {
-            margin-top: 25px;
-            padding: 15px;
-            border-radius: 10px;
+            margin-top: 12px;
+            padding: 9px 14px;
+            border-radius: 9px;
             background: #f4f8ff;
             border-left: 4px solid #1976d2;
             color: #555;
-            font-size: 13px;
+            font-size: 12px;
+            line-height: 1.35;
         }
 
         .btn-container {
             text-align: center;
-            margin-top: 30px;
+            margin-top: 14px;
         }
 
         button {
             background: linear-gradient(135deg, #1976d2, #1565c0);
             color: white;
             border: none;
-            border-radius: 12px;
-            padding: 14px 35px;
-            font-size: 15px;
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-size: 13.5px;
             font-weight: 600;
             cursor: pointer;
-            transition: all .3s ease;
+            transition: all .2s ease;
             box-shadow: 0 8px 20px rgba(25, 118, 210, .25);
         }
 
         button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(25, 118, 210, .35);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(25, 118, 210, .35);
         }
 
         button:active {
@@ -137,22 +183,56 @@
             color: #d32f2f;
         }
 
-        @media(max-width:768px) {
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+            }
 
             .container {
-                padding: 25px;
+                padding: 14px 16px;
+                border-radius: 14px;
+            }
+
+            .tool-header {
+                padding-bottom: 8px;
+                margin-bottom: 8px;
+            }
+
+            .tool-sub {
+                display: none;
+            }
+
+            .header {
+                margin-bottom: 8px;
+            }
+
+            .header h1 {
+                font-size: 19px;
             }
 
             .form-grid {
-                grid-template-columns: 1fr;
+                gap: 7px 12px;
             }
 
-            .form-group.full-width {
-                grid-column: span 1;
+            input,
+            select {
+                height: 33px;
+                font-size: 12.5px;
+            }
+
+            .info-box {
+                margin-top: 8px;
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
+            .btn-container {
+                margin-top: 10px;
             }
 
             button {
                 width: 100%;
+                padding: 9px 18px;
             }
         }
     </style>
@@ -161,6 +241,14 @@
 <body>
 
     <div class="container">
+
+        <header class="tool-header" aria-label="Tool Header">
+            <span class="tool-brand">
+                <span class="tool-dot" aria-hidden="true"></span>
+                Better-CT
+            </span>
+            <span class="tool-sub">QA Capture &amp; Reporting Utility</span>
+        </header>
 
         <div class="header">
             <h1>🧪 Test Execution Details</h1>
@@ -172,22 +260,22 @@
             <div class="form-grid">
 
                 <div class="form-group">
-                    <label>Test Case Name</label>
+                    <label for="testCaseName">Test Case Name</label>
                     <input id="testCaseName" placeholder="Verify Login Functionality">
                 </div>
 
                 <div class="form-group">
-                    <label>Test Case ID</label>
+                    <label for="testCaseId">Test Case ID</label>
                     <input id="testCaseId" placeholder="TC_LOGIN_001">
                 </div>
 
                 <div class="form-group">
-                    <label>Module</label>
+                    <label for="module">Module</label>
                     <input id="module" placeholder="">
                 </div>
 
                 <div class="form-group">
-                    <label>Environment</label>
+                    <label for="environment">Environment</label>
                     <select id="environment">
                         <option>DEV</option>
                         <option>TEST</option>
@@ -197,12 +285,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label>Executed By</label>
+                    <label for="executedBy">Executed By</label>
                     <input id="executedBy" placeholder="Name">
                 </div>
 
                 <div class="form-group">
-                    <label>Status</label>
+                    <label for="status">Status</label>
                     <select id="status">
                         <option>PASSED</option>
                         <option>FAILED</option>
@@ -210,7 +298,7 @@
                 </div>
 
                 <div class="form-group full-width">
-                    <label>Remarks</label>
+                    <label for="remarks">Remarks</label>
                     <input id="remarks" placeholder="Execution completed successfully...">
                 </div>
 
@@ -225,12 +313,6 @@
                 <button id="generateBtn" type="button">
                     📄 Generate Test Report
                 </button>
-            </div>
-            <div class="btn-container" style="margin-top: 10px; font-size: 12px; color: #888;">
-                <p>Made with 🖤 by <a href="https://sumit2011.github.io//" target="_blank"
-                        rel="noopener noreferrer" style="color: #1976d2; font-weight: bold;">
-                        Sumit...
-                    </a></p>
             </div>
 
         </form>
