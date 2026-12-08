@@ -16,8 +16,12 @@
         }
 
         html, body {
+<<<<<<< HEAD
+            min-height: 100dvh;
+=======
             height: 100dvh;
             overflow: hidden;
+>>>>>>> origin/main
         }
 
         body {
@@ -26,20 +30,37 @@
             display: flex;
             justify-content: center;
             align-items: center;
+<<<<<<< HEAD
+            gap: 20px;
+            padding: 20px;
+=======
             padding: 14px;
+>>>>>>> origin/main
         }
 
         .container {
             width: 100%;
+<<<<<<< HEAD
+            max-width: 640px;
+            height: 520px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px 24px 22px;
+=======
             max-width: 750px;
             max-height: 100%;
             background: #fff;
             border-radius: 18px;
             padding: 18px 26px 22px;
+>>>>>>> origin/main
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+<<<<<<< HEAD
+            flex-shrink: 0;
+=======
+>>>>>>> origin/main
         }
 
         .tool-header {
@@ -47,7 +68,11 @@
             align-items: center;
             justify-content: space-between;
             padding-bottom: 10px;
+<<<<<<< HEAD
+            margin-bottom: 10px;
+=======
             margin-bottom: 12px;
+>>>>>>> origin/main
             border-bottom: 1px solid #e6edf7;
         }
 
@@ -85,7 +110,11 @@
 
         .header h1 {
             color: #1976d2;
+<<<<<<< HEAD
+            font-size: 21px;
+=======
             font-size: 22px;
+>>>>>>> origin/main
             font-weight: 700;
             line-height: 1.2;
         }
@@ -93,13 +122,25 @@
         .header p {
             color: #666;
             margin-top: 3px;
+<<<<<<< HEAD
+            font-size: 12px;
+        }
+
+        .content-layout {
+            display: block;
+=======
             font-size: 12.5px;
+>>>>>>> origin/main
         }
 
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
+<<<<<<< HEAD
+            gap: 9px 14px;
+=======
             gap: 11px 16px;
+>>>>>>> origin/main
         }
 
         .form-group {
@@ -112,19 +153,35 @@
         }
 
         label {
+<<<<<<< HEAD
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+=======
             font-size: 12px;
             font-weight: 600;
             color: #333;
             margin-bottom: 4px;
+>>>>>>> origin/main
         }
 
         input,
         select {
+<<<<<<< HEAD
+            height: 34px;
+            border: 1px solid #dce3ef;
+            border-radius: 9px;
+            padding: 0 11px;
+            font-size: 12.5px;
+            font-family: inherit;
+=======
             height: 36px;
             border: 1px solid #dce3ef;
             border-radius: 9px;
             padding: 0 12px;
             font-size: 13px;
+>>>>>>> origin/main
             background: #fafbfc;
             transition: all .2s ease;
         }
@@ -137,40 +194,478 @@
             box-shadow: 0 0 0 3px rgba(25, 118, 210, .12);
         }
 
+<<<<<<< HEAD
+        /* Right-side Tabbed Panel outside .container */
+        .steps-panel {
+            width: 100%;
+            max-width: 440px;
+            height: 520px;
+            background: #fff;
+            border: 1px solid #dce6f5;
+            border-radius: 18px;
+            padding: 16px 18px 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tab-bar {
+            display: flex;
+            gap: 6px;
+            background: #eef4fc;
+            padding: 4px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            color: #475569;
+            border: none;
+            border-radius: 7px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color .15s ease, color .15s ease;
+        }
+
+        .tab-btn:hover {
+            color: #1565c0;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .tab-btn.active {
+            background: #fff;
+            color: #1565c0;
+            box-shadow: 0 2px 6px rgba(21, 101, 192, 0.12);
+        }
+
+        .tab-pane {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            flex: 1;
+        }
+
+        .tab-pane.active {
+            display: flex;
+        }
+
+        .step-count {
+            font-size: 11px;
+            font-weight: 700;
+            color: #1565c0;
+            background: #e8f1ff;
+            padding: 1px 7px;
+            border-radius: 999px;
+        }
+
+        .step-input-row {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .step-input-row input {
+            flex: 1;
+            background: #fafbfc;
+        }
+
+        .step-input-row input:focus {
+            background: #fff;
+        }
+
+        .add-step-btn {
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            padding: 0 14px;
+            height: 34px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: none;
+        }
+
+        .add-step-btn:hover {
+            background: #1565c0;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .steps-list {
+            list-style: none;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-right: 4px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .steps-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .steps-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f8fbff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            color: #1e293b;
+            flex-shrink: 0;
+        }
+
+        .step-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            line-height: 1.35;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-num {
+            font-weight: 700;
+            color: #1976d2;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .step-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-desc {
+            width: 100%;
+            min-width: 0;
+            word-break: break-word;
+            padding: 3px 6px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            outline: none;
+            cursor: text;
+            background: #fff;
+            transition: border-color .15s ease, background-color .15s ease;
+        }
+
+        .step-desc:hover {
+            border-color: #cbd5e1;
+        }
+
+        .step-desc:focus {
+            border-color: #1976d2;
+            background: #eff6ff;
+            box-shadow: 0 0 0 2px rgba(25, 118, 210, .12);
+        }
+
+        .step-thumb-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 2px;
+            background: #fff;
+            border: 1px solid #dce3ef;
+            border-radius: 7px;
+            cursor: pointer;
+            box-shadow: none;
+            width: fit-content;
+            transition: border-color .15s ease, transform .15s ease;
+        }
+
+        .step-thumb-btn:hover {
+            border-color: #1976d2;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(25, 118, 210, 0.14);
+        }
+
+        .step-thumb-img {
+            width: 78px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 5px;
+            display: block;
+        }
+
+        .step-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .edit-step-btn {
+            background: #eef5ff;
+            color: #1565c0;
+            border: 1px solid #cfe2ff;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+            box-shadow: none;
+            border-radius: 6px;
+            transition: background-color .15s ease, color .15s ease;
+        }
+
+        .edit-step-btn:hover {
+            background: #1976d2;
+            color: #fff;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .delete-step-btn {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            padding: 4px 7px;
+            font-size: 12px;
+            line-height: 1.2;
+            cursor: pointer;
+            box-shadow: none;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color .15s ease, color .15s ease;
+        }
+
+        .delete-step-btn:hover {
+            background: #dc2626;
+            color: #fff;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .empty-steps {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            padding: 24px 12px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            background: #f8fbff;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-card {
+            background: #f8fbff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        .summary-card code {
+            background: #eef5ff;
+            color: #1565c0;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 11.5px;
+        }
+
+        .info-box {
+            margin-top: 10px;
+            padding: 8px 12px;
+=======
         .info-box {
             margin-top: 12px;
             padding: 9px 14px;
+>>>>>>> origin/main
             border-radius: 9px;
             background: #f4f8ff;
             border-left: 4px solid #1976d2;
             color: #555;
+<<<<<<< HEAD
+            font-size: 11.5px;
+=======
             font-size: 12px;
+>>>>>>> origin/main
             line-height: 1.35;
         }
 
         .btn-container {
             text-align: center;
+<<<<<<< HEAD
+            margin-top: 10px;
+        }
+
+        .generate-btn {
+=======
             margin-top: 14px;
         }
 
         button {
+>>>>>>> origin/main
             background: linear-gradient(135deg, #1976d2, #1565c0);
             color: white;
             border: none;
             border-radius: 10px;
+<<<<<<< HEAD
+            padding: 9px 26px;
+            font-size: 13px;
+=======
             padding: 10px 28px;
             font-size: 13.5px;
+>>>>>>> origin/main
             font-weight: 600;
             cursor: pointer;
             transition: all .2s ease;
             box-shadow: 0 8px 20px rgba(25, 118, 210, .25);
         }
 
+<<<<<<< HEAD
+        .generate-btn:hover {
+=======
         button:hover {
+>>>>>>> origin/main
             transform: translateY(-1px);
             box-shadow: 0 10px 22px rgba(25, 118, 210, .35);
         }
 
+<<<<<<< HEAD
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Screenshot Preview Modal */
+        .preview-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .preview-modal.open {
+            display: flex;
+        }
+
+        .preview-dialog {
+            background: #fff;
+            border-radius: 16px;
+            max-width: 880px;
+            width: 100%;
+            max-height: 90dvh;
+            padding: 14px 16px 16px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preview-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e6edf7;
+        }
+
+        .preview-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e293b;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .preview-close-btn {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: none;
+            flex-shrink: 0;
+        }
+
+        .preview-close-btn:hover {
+            background: #dc2626;
+            color: #fff;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .preview-body {
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px;
+            min-height: 0;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 72dvh;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        @media (max-width: 960px) {
+            body {
+                flex-direction: column;
+                align-items: center;
+                padding: 14px;
+            }
+
+            .container,
+            .steps-panel {
+                width: 100%;
+                max-width: 750px;
+                height: 440px;
+            }
+=======
         button:active {
             transform: translateY(0);
         }
@@ -181,16 +676,33 @@
 
         .status-failed {
             color: #d32f2f;
+>>>>>>> origin/main
         }
 
         @media (max-width: 768px) {
             body {
                 padding: 8px;
+<<<<<<< HEAD
+                gap: 12px;
+            }
+
+            .container,
+            .steps-panel {
+                padding: 14px 16px;
+                border-radius: 14px;
+                height: auto;
+                min-height: 360px;
+            }
+
+            .steps-list {
+                max-height: 240px;
+=======
             }
 
             .container {
                 padding: 14px 16px;
                 border-radius: 14px;
+>>>>>>> origin/main
             }
 
             .tool-header {
@@ -211,7 +723,16 @@
             }
 
             .form-grid {
+<<<<<<< HEAD
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+=======
                 gap: 7px 12px;
+>>>>>>> origin/main
             }
 
             input,
@@ -220,6 +741,13 @@
                 font-size: 12.5px;
             }
 
+<<<<<<< HEAD
+            .add-step-btn {
+                height: 33px;
+            }
+
+=======
+>>>>>>> origin/main
             .info-box {
                 margin-top: 8px;
                 padding: 7px 10px;
@@ -230,7 +758,11 @@
                 margin-top: 10px;
             }
 
+<<<<<<< HEAD
+            .generate-btn {
+=======
             button {
+>>>>>>> origin/main
                 width: 100%;
                 padding: 9px 18px;
             }
@@ -255,6 +787,57 @@
             <p>Provide execution information to generate a professional test report.</p>
         </div>
 
+<<<<<<< HEAD
+        <form id="reportForm">
+
+            <div class="content-layout">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="testCaseName">Test Case Name</label>
+                        <input id="testCaseName" placeholder="Verify Login Functionality">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="testCaseId">Test Case ID</label>
+                        <input id="testCaseId" placeholder="TC_LOGIN_001">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="module">Module</label>
+                        <input id="module" placeholder="">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="environment">Environment</label>
+                        <select id="environment">
+                            <option>DEV</option>
+                            <option>TEST</option>
+                            <option>UAT</option>
+                            <option>PROD</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="executedBy">Executed By</label>
+                        <input id="executedBy" placeholder="Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option>PASSED</option>
+                            <option>FAILED</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="remarks">Remarks</label>
+                        <input id="remarks" placeholder="Execution completed successfully...">
+                    </div>
+
+=======
         <form>
 
             <div class="form-grid">
@@ -300,17 +883,26 @@
                 <div class="form-group full-width">
                     <label for="remarks">Remarks</label>
                     <input id="remarks" placeholder="Execution completed successfully...">
+>>>>>>> origin/main
                 </div>
 
             </div>
 
             <div class="info-box">
+<<<<<<< HEAD
+                📋 Report will include testcase details, captured steps, browser information,
+=======
                 📋 Report will include testcase details, browser information,
+>>>>>>> origin/main
                 execution date/time, screenshots, and execution result summary.
             </div>
 
             <div class="btn-container">
+<<<<<<< HEAD
+                <button class="generate-btn" id="generateBtn" type="button">
+=======
                 <button id="generateBtn" type="button">
+>>>>>>> origin/main
                     📄 Generate Test Report
                 </button>
             </div>
@@ -319,6 +911,48 @@
 
     </div>
 
+<<<<<<< HEAD
+    <aside class="steps-panel" aria-label="Right Side Tabs">
+        <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" id="tabStepsBtn" type="button" role="tab" aria-selected="true" aria-controls="tabStepsPane">
+                Captured Steps <span class="step-count" id="stepCount">0</span>
+            </button>
+            <button class="tab-btn" id="tabNotesBtn" type="button" role="tab" aria-selected="false" aria-controls="tabNotesPane">
+                Session Info
+            </button>
+        </div>
+
+        <div class="tab-pane active" id="tabStepsPane" role="tabpanel" aria-labelledby="tabStepsBtn">
+            <div class="step-input-row">
+                <input id="stepInput" type="text" placeholder="Add step description or press Enter...">
+                <button class="add-step-btn" id="addStepBtn" type="button">+ Add</button>
+            </div>
+
+            <ul class="steps-list" id="stepsList"></ul>
+        </div>
+
+        <div class="tab-pane" id="tabNotesPane" role="tabpanel" aria-labelledby="tabNotesBtn">
+            <div class="summary-card">
+                Captured steps are loaded automatically from <strong>chrome.storage.local</strong> under <code>steps</code>. Click <strong>Edit</strong> or the step text to modify a description, click a screenshot thumbnail to preview it full size, or click <strong>Delete</strong> to delete a step.
+            </div>
+        </div>
+    </aside>
+
+    <!-- Full-size Screenshot Preview Modal -->
+    <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+        <div class="preview-dialog">
+            <div class="preview-header">
+                <span class="preview-title" id="previewTitle">Screenshot Preview</span>
+                <button class="preview-close-btn" id="previewCloseBtn" type="button" title="Close preview" aria-label="Close preview">×</button>
+            </div>
+            <div class="preview-body">
+                <img class="preview-image" id="previewImage" src="" alt="Captured step screenshot">
+            </div>
+        </div>
+    </div>
+
+=======
+>>>>>>> origin/main
     <script src="report-form.js"></script>
 
 </body>
