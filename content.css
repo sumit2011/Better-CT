@@ -1,0 +1,136 @@
+/* Floating Toolbar */
+
+#oracle-toolbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483647;
+
+    width: 48px;
+    padding: 6px;
+    gap: 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 14px;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.10),
+        0 2px 6px rgba(0, 0, 0, 0.05);
+
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #1f2937;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#oracle-toolbar:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+/* Drag Handle */
+
+#dragHandle {
+    width: 100%;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #6b7280;
+
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#dragHandle:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #374151;
+}
+
+#dragHandle:active {
+    cursor: grabbing;
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Buttons */
+
+#oracle-toolbar button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    user-select: none;
+
+    transition:
+        background-color 0.15s ease,
+        transform 0.12s ease,
+        color 0.15s ease;
+}
+
+#oracle-toolbar button:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+#oracle-toolbar button:active {
+    transform: scale(0.93);
+}
+
+/* Keep keyboard accessibility while avoiding click rings */
+
+#oracle-toolbar button:focus {
+    outline: none;
+}
+
+#oracle-toolbar button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Capture Icon */
+
+.capture-btn {
+    color: #2e7d32;
+}
+
+.capture-btn:hover {
+    background-color: rgba(46, 125, 50, 0.12) !important;
+    color: #1b5e20;
+}
+
+/* PDF Icon */
+
+.pdf-btn {
+    color: #d84315;
+}
+
+.pdf-btn:hover {
+    background-color: rgba(216, 67, 21, 0.12) !important;
+    color: #bf360c;
+}

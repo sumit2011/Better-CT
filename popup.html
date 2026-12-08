@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better-CT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 312px;
+      margin: 0;
+      padding: 14px;
+      color: #1e293b;
+      background: linear-gradient(135deg, #f5f7fa, #e4ecfb);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .popup-card {
+      background: #fff;
+      border: 1px solid #e6edf7;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(21, 101, 192, 0.08);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e6edf7;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 11px;
+      color: #fff;
+      background: linear-gradient(135deg, #1976d2, #1565c0);
+      box-shadow: 0 6px 14px rgba(25, 118, 210, 0.22);
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      color: #1976d2;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      color: #6b7280;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .count-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      border: 1px solid #dce6f5;
+      border-radius: 13px;
+      background: #f8fbff;
+    }
+
+    .count-label {
+      color: #475569;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    #step-count {
+      display: block;
+      margin-top: 4px;
+      color: #1565c0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .count-icon {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border-radius: 11px;
+      background: #eef5ff;
+      border: 1px solid #cfe2ff;
+      font-size: 18px;
+    }
+
+    .state-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 13px 2px 14px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #f4f8ff;
+      border-left: 3px solid #1976d2;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    #state-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2e7d32;
+      flex-shrink: 0;
+    }
+
+    #state-dot.off {
+      background: #94a3b8;
+    }
+
+    .actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    button {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+    }
+
+    #toggle {
+      border: 0;
+      color: #fff;
+      background: linear-gradient(135deg, #1976d2, #1565c0);
+      box-shadow: 0 6px 16px rgba(25, 118, 210, 0.25);
+    }
+
+    #toggle:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(25, 118, 210, 0.32);
+    }
+
+    #toggle:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    #reset {
+      color: #334155;
+      border: 1px solid #dce3ef;
+      background: #fafbfc;
+    }
+
+    #reset:hover {
+      border-color: #1976d2;
+      background: #fff;
+      color: #1565c0;
+    }
+
+    #feedback {
+      min-height: 15px;
+      margin: 9px 0 0;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    #feedback.error {
+      color: #d32f2f;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="popup-card">
+    <header>
+      <div class="brand-left">
+        <div class="brand-mark" aria-hidden="true">✓</div>
+        <div>
+          <h1>Better-CT</h1>
+          <p class="subtitle">Screenshot evidence capture</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="count-card" aria-label="Captured steps">
+        <div>
+          <span class="count-label">CAPTURED STEPS</span>
+          <output id="step-count" aria-live="polite">0</output>
+        </div>
+        <div class="count-icon" aria-hidden="true">📋</div>
+      </section>
+
+      <p class="state-row">
+        <span id="state-dot" aria-hidden="true"></span>
+        <span id="status" role="status">Checking extension status…</span>
+      </p>
+
+      <div class="actions">
+        <button id="toggle" type="button">Turn off</button>
+        <button id="reset" type="button">Clear captured steps</button>
+      </div>
+      <!-- <p id="feedback" role="status" aria-live="polite"></p> -->
+
+      <style>
+        @keyframes blackHeartBlink {
+
+          0%,
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+
+          50% {
+            opacity: 0.2;
+            transform: scale(0.9);
+          }
+        }
+
+        .black-heart {
+          display: inline-block;
+          width: 1em;
+          height: 1em;
+          vertical-align: -0.14em;
+          color: #000000;
+          animation: blackHeartBlink 1s infinite ease-in-out;
+        }
+      </style>
+      <p >
+      Made with
+      <span class="black-heart" role="img" aria-label="black heart">
+        <svg viewBox="0 0 24 24" width="100%" height="100%" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </span>
+      by <a href="https://sumit2011.github.io//" target="_blank" rel="noopener noreferrer"
+        style="color: #1976d2; font-weight: bold;">
+        Sumit...
+    </p>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
